@@ -1,17 +1,25 @@
-[![Platform](https://img.shields.io/badge/platforms-iOS-orange.svg)](https://cocoapods.org/pods/Mobilisten)
-[![SupportedLanguages](https://img.shields.io/badge/languages-Swift%20%7C%20%20ObjectiveC-green.svg)](https://www.zoho.com/salesiq/help/developer-section/ios-mobile-sdk-installation.html)
+[![Platform](https://img.shields.io/badge/platforms-iOS-orange.svg)](https://github.com/zoho/SalesIQ-Mobilisten-iOS-SP)
+[![SupportedLanguages](https://img.shields.io/badge/languages-Swift%20%7C%20%20ObjectiveC-green.svg)](https://www.zoho.com/salesiq/help/developer-guides/mobilisten/ios/intro)
 [![Version](https://img.shields.io/badge/version-11.1.0-blue.svg)](https://cocoapods.org/pods/Mobilisten)
-[![Cocoapods CDI](https://github.com/zoho/SalesIQ-Mobilisten-iOS/workflows/Cocoapods%20CD/badge.svg)](https://github.com/zoho/SalesIQ-Mobilisten-iOS/actions?query=workflow%3A%22Cocoapods+CD%22)
 
 # SalesIQ Mobilisten iOS SDK
 
-Connect with customers at every step of their journey. Deliver the best in-app experience with Mobilisten’s live chat and voice call support. Mobilisten makes it easy for customers to reach you from any screen within your app, get their questions answered instantly, and make confident, informed decisions.  
+Connect with customers at every step of their journey. Deliver the best in-app experience with Mobilisten’s live chat and voice call support. Mobilisten makes it easy for customers to reach you from any screen within your app, get their questions answered instantly, and make confident, informed decisions.
 
+> [!WARNING]
+> **CocoaPods support is deprecated.** We no longer publish new versions of the `Mobilisten` and `MobilistenCalls` pods to the CocoaPods trunk, which became [read-only](https://blog.cocoapods.org/CocoaPods-Specs-Repo/) on 2 December 2026. The last version available on CocoaPods is **11.1.0**.
+>
+> Starting with **11.2.0**, Mobilisten is distributed through **Swift Package Manager** and as downloadable frameworks from the [SalesIQ-Mobilisten-iOS-SP](https://github.com/zoho/SalesIQ-Mobilisten-iOS-SP) repository. Versions already published to CocoaPods will continue to install as normal.
 
-## Installation using Cocoapods
+## Installation using Swift Package Manager (recommended)
 
-You can integrate Mobilisten in your application using [Cocoapods](https://guides.cocoapods.org/using/getting-started.html) using the Mobilisten pod.
-Here is an example Podfile where Mobilisten is included. 
+Add `https://github.com/zoho/SalesIQ-Mobilisten-iOS-SP` as a package dependency in Xcode and choose the products your targets need: `Mobilisten`, `MobilistenCalls`, `MobilistenNotification` and `MobilistenNotificationContent`.
+
+See the [SalesIQ-Mobilisten-iOS-SP README](https://github.com/zoho/SalesIQ-Mobilisten-iOS-SP#readme) for step-by-step instructions, the target mapping for each product, and manual framework installation.
+
+## Installation using CocoaPods (deprecated)
+
+Existing CocoaPods integrations continue to work up to version 11.1.0. Here is an example Podfile where Mobilisten is included.
 
 ```ruby
 source 'https://github.com/CocoaPods/Specs.git'
@@ -25,17 +33,11 @@ target 'Project Target' do
 end
 ```
 
-> Note: When using "pod MobilistenCalls", it is mandatory to add "pod Mobilisten".  
+> Note: When using "pod MobilistenCalls", it is mandatory to add "pod Mobilisten".
 
-
-After **Mobilisten** is added to your Podfile, run the `pod install` command to complete the Installation.
-
-## Installation using Swift Package Manager
-
-You can now integrate Mobilisten and Mobilisten Calls with your app using SPM 🎉  [Learn More](https://github.com/zoho/SalesIQ-Mobilisten-iOS-SP)
+After **Mobilisten** is added to your Podfile, run the `pod install` command to complete the installation.
 
 > From Mobilisten iOS SDK **v10.3.0**, we officially support **Mac Catalyst**.
-
 
 ## Getting Started
 
@@ -48,7 +50,7 @@ import Mobilisten
 import MobilistenCalls // Only if using audio call support
 
 // Initialize MobilistenCalls (only if you're using it)
-ZohoSalesIQCalls.initialise() 
+ZohoSalesIQCalls.initialise()
 
 // Initialize Mobilisten SDK
 ZohoSalesIQ.initWithAppKey("YOUR_APP_KEY", accessKey: "YOUR_ACCESS_KEY") { error in
@@ -60,6 +62,7 @@ ZohoSalesIQ.initWithAppKey("YOUR_APP_KEY", accessKey: "YOUR_ACCESS_KEY") { error
 }
 ```
 
-## API Documentation
-You can find the list of all APIs and their documentation [here](https://www.zoho.com/salesiq/help/developer-section/ios-sdk-event-delegate-v3.html) under the **API Reference** section
+## Documentation
 
+The full developer guide, including installation, push notifications, and the complete API reference, is available at
+[https://www.zoho.com/salesiq/help/developer-guides/mobilisten/ios/intro](https://www.zoho.com/salesiq/help/developer-guides/mobilisten/ios/intro).
